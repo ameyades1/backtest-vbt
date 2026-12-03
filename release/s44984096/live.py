@@ -309,6 +309,12 @@ def cmd_report(a):
         for r in orders:
             print(f"  {r['symbol']:14} buy-stop {r['buy_stop']:,.2f}  stop {r['stop']:,.2f}  {r['qty']} shares  {r['note']}")
     sheet(a.dir, day, tomorrow, warn, acts, pv, orders)
+    import dashboard
+    f = dashboard.build(a.dir, day=day, tomorrow=tomorrow, week_end=week_end, month_end=month_end, warn=warn,
+                        acts=acts, pv=pv, orders=orders, st=st, equity=equity, ddpct=ddpct, mult=mult,
+                        mk_on=mk_tomorrow, idx_close=float(idx[:day].iat[-1]),
+                        idx_sma=float(sma(idx, rules.MARKET_SMA)[:day].iat[-1]), idx=idx[:day])
+    print("Dashboard:", f)
 
 
 def sheet(d, day, tomorrow, warn, acts, pv, orders):
