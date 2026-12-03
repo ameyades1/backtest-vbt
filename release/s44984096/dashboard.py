@@ -171,22 +171,29 @@ def build(d, *, day, tomorrow, week_end, month_end, warn, acts, pv, orders, st, 
     rows = []
     for s, do, why in acts:
         cls = "bad" if "SELL" in do else "warn" if do in ("DECIDE", "CHECK", "RE-PLACE STOP") else "mut"
-        rows.append(f'<tr class="{cls}"><td class="sym">{E(s.replace(".NS", ""))}</td><td class="do">{E(do)}</td>'
+        rows.append(f'<tr class="{cls}"><td class="rk"></td><td class="sym">{E(s.replace(".NS", ""))}</td><td class="do">{E(do)}</td>'
                     f'<td>{E(why)}</td></tr>')
-    for o in orders:
+    # rank every buy-stop by the strategy's rule: tightest stop first, (buy-stop - stop) / buy-stop
+    spct = lambda o: (o["buy_stop"] - o["stop"]) / o["buy_stop"] * 100 if o["stop"] < o["buy_stop"] else np.inf
+    for rank, o in enumerate(sorted(orders, key=spct), 1):
+        sp = spct(o)
+        sp_txt = f"stop <b>{sp:.1f}%</b> below" if sp != np.inf else "stop above buy-stop"
         trig = str(o.get("note", "")).startswith("TRIGGERED")
         skip = "skip" in str(o.get("note", ""))
         live_o = mk_on and not trig and not skip and o["qty"] > 0
         cls = "ok" if live_o else "mut"
         do = "BUY-STOP" if live_o else ("TRIGGERED" if trig else "SKIP" if skip else "PAUSED")
-        detail = (f"above <b>{o['buy_stop']:,.2f}</b> · stop {o['stop']:,.2f} · <b>{int(o['qty'])}</b> shares"
+        detail = (f"above <b>{o['buy_stop']:,.2f}</b> · stop {o['stop']:,.2f} ({sp_txt}) · <b>{int(o['qty'])}</b> shares"
                   f" · {rs(o['qty'] * o['buy_stop'])} · valid till {pd.Timestamp(o['valid_until']):%d %b}"
-                  if not trig else E(str(o["note"]).replace("TRIGGERED ", "on ", 1)))
+                  if not trig else f"buy-stop {o['buy_stop']:,.2f} · stop {o['stop']:,.2f} ({sp_txt}) · "
+                  + E(str(o["note"]).replace("TRIGGERED ", "on ", 1)))
         if live_o and o.get("note"):
             detail += f' · <span class="warn">{E(o["note"])}</span>'
-        rows.append(f'<tr class="{cls}"><td class="sym">{E(o["symbol"].replace(".NS", ""))}</td>'
+        rows.append(f'<tr class="{cls}"><td class="rk">#{rank}</td><td class="sym">{E(o["symbol"].replace(".NS", ""))}</td>'
                     f'<td class="do">{do}</td><td>{detail}</td></tr>')
-    actions = ("<table class='act'>" + "".join(rows) + "</table>") if rows else \
+    actions = ("<table class='act'>" + "".join(rows) + "</table><p class='flags'>#1, #2 … = order to buy in when "
+               "several trigger the same day and slots or cash run short: tightest stop first (stop % below the "
+               "buy-stop), as in the backtest.</p>") if rows else \
         "<p class='big ok'>Nothing to do. Keep the GTT stops in place.</p>"
     flags = []
     if week_end:
@@ -300,7 +307,7 @@ section{{margin-bottom:14px}}
 table{{border-collapse:collapse;width:100%}} td,th{{padding:10px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}}
 th{{font-size:15px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em;border-top:0}}
 td.n,th:nth-child(n+2){{text-align:right;font-variant-numeric:tabular-nums}} .pos th:nth-child(9),.pos th:nth-child(10){{text-align:left}}
-.sym{{font-weight:700}} .act td{{font-size:20px}} .act .do{{font-weight:700;white-space:nowrap}}
+.sym{{font-weight:700}} td.rk{{color:var(--mut);font-weight:700;width:3.2em;white-space:nowrap}} .act td{{font-size:20px}} .act .do{{font-weight:700;white-space:nowrap}}
 .act tr.ok td.do{{color:var(--ok)}} .act tr.bad td.do{{color:var(--bad)}} .act tr.warn td.do{{color:var(--warn)}}
 .act tr.mut td{{color:var(--mut)}} small{{display:block;font-size:14px;color:var(--mut)}}
 .big{{font-size:24px;margin:4px 0}} .big2{{font-size:22px;font-weight:600}} .scroll{{overflow-x:auto}}
