@@ -15,7 +15,7 @@ from datetime import date as _date
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import data, rules
+import data, data_checks, rules
 from indicators import to_weekly, to_monthly, sma, supertrend_bullish
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -265,10 +265,26 @@ def cmd_report(a):
     elif len(od):
         od = od[(od.valid_until >= tomorrow) & ~od.symbol.isin(pos.symbol)]
 
+    # data checks on the index and every stock held or with a buy-stop (before any order is printed)
+    syms = set(pos.symbol) | (set(od.symbol) if len(od) else set())
+    probs = data_checks.run(a.dir, day, idx, {s: daily(s, day) for s in syms}, set(pos.symbol), live_run=not a.date)
+    for lvl_, s_, t_ in probs:
+        warn.append(f"DATA {lvl_.upper()} {s_.removesuffix('.NS')}: {t_}")
+    if data_checks.banner(probs):
+        warn.insert(0, data_checks.banner(probs))
+
     # buy-stops for tomorrow, sized on today's equity
     orders = []
     for _, o in od.iterrows() if len(od) else []:
         df = daily(o.symbol, day)
+        mo = to_monthly(df)
+        sm = pd.Timestamp(o.setup_month)
+        if sm in mo.index and abs(mo.at[sm, "High"] / o.buy_stop - 1) > 0.005:    # history re-adjusted (split/bonus)
+            new = float(mo.at[sm, "High"])
+            warn.append(f"{o.symbol[:-3]}: buy-stop moved {o.buy_stop:,.2f} -> {new:,.2f} (price history adjusted, "
+                        f"split/bonus?): move your order")
+            od.loc[od.symbol == o.symbol, "buy_stop"] = new
+            o = o.copy(); o["buy_stop"] = new
         since = df[df.index > pd.Timestamp(o.setup_month)]
         ok = buy_ok.reindex(since.index, method="ffill").fillna(False).to_numpy(dtype=bool)
         hit = since[(since.High > o.buy_stop) & ok]
@@ -288,7 +304,7 @@ def cmd_report(a):
         orders.append({**o, "stop": stop, "pct": (o.buy_stop - stop) / o.buy_stop * 100, "qty": q, "note": note})
     orders.sort(key=lambda x: x["pct"] if x["pct"] == x["pct"] else 1e9)
     save(a.dir, st, pos, od)
-    save_plan(a.dir, day, tomorrow, mk_tomorrow, equity, st["cash"], mult, len(pos), orders)
+    save_plan(a.dir, day, tomorrow, mk_tomorrow, equity, st["cash"], mult, len(pos), orders, probs, acts)
 
     # print
     print(f"\n=== S44984096 after the close of {day:%a %d %b %Y} -> for {tomorrow:%a %d %b}"
@@ -319,11 +335,13 @@ def cmd_report(a):
     print("Dashboard:", f)
 
 
-def save_plan(d, day, tomorrow, market_on, equity, cash, mult, positions, orders):
+def save_plan(d, day, tomorrow, market_on, equity, cash, mult, positions, orders, problems=(), actions=()):
     """<dir>/plan.json: the day's report as data, read by journal_sync.py to fill the trading journal."""
     ds = lambda x: str(pd.Timestamp(x).date())
     plan = {"day": ds(day), "tomorrow": ds(tomorrow), "market_on": bool(market_on), "equity": float(equity),
             "cash": float(cash), "mult": float(mult), "positions": int(positions), "max_positions": rules.MAX_POSITIONS,
+            "data_ok": not any(p[0] == "error" for p in problems), "data_problems": [list(p) for p in problems],
+            "actions": [[s.removesuffix(".NS"), do, why] for s, do, why in actions],
             "orders": [{"symbol": o["symbol"].removesuffix(".NS"), "setup_month": ds(o["setup_month"]),
                         "buy_stop": float(o["buy_stop"]), "stop": float(o["stop"]), "qty": int(o["qty"]),
                         "valid_until": ds(o["valid_until"]),

@@ -68,7 +68,7 @@ class TestIsolation(unittest.TestCase):
         import data
         self.assertEqual(data.CACHE.name, "ohlcv_release.parquet")
         writers = [p for p in py_files(ROOT / "research") + py_files(REL)
-                   if "ohlcv_release" in p.read_text() and p.name != "test_isolation.py"]
+                   if "ohlcv_release" in p.read_text() and "tests" not in p.relative_to(ROOT).parts]
         self.assertEqual([p.relative_to(ROOT) for p in writers], [Path("release/s44984096/data.py")])
 
     def test_checker_catches_a_violation(self):

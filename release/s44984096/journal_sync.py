@@ -422,6 +422,10 @@ def run(live_dir, xlsx, dry_run=False):
     if not plan_f.exists():
         raise SystemExit(f"no {plan_f}: run live.py report first")
     plan = json.load(open(plan_f))
+    if plan.get("data_ok") is False:
+        print(f"journal_sync: the {plan['day']} report has a DATA PROBLEM ({'; '.join(p[2] for p in plan['data_problems'] if p[0] == 'error')}): "
+              f"journal not updated; fix the data, rerun live.py report, then journal_sync.py")
+        return []
     state_f = live_dir / "journal_sync_state.json"
     state = json.load(open(state_f)) if state_f.exists() else {"done": []}
     done = set(state["done"])
