@@ -93,7 +93,7 @@ def run(trades, closes, capital=100_000.0):
         f = {**p, "exit_date": None, "exit": None, "proceeds": rules.sell_value(p["qty"], closes[s].dropna().iloc[-1])}
         fills.append(f)
     curve = pd.DataFrame(curve, columns=["date", "cash", "equity", "positions"]).set_index("date")
-    fills = pd.DataFrame(fills).drop(columns="t")
+    fills = pd.DataFrame(fills).drop(columns="t", errors="ignore")                   # no trades: empty table
     return curve, fills, skipped
 
 
