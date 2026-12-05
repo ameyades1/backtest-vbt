@@ -1,0 +1,231 @@
+{
+ "day": "2026-11-30",
+ "market_on": true,
+ "data_ok": true,
+ "orders": [
+  {
+   "symbol": "ANURAS",
+   "setup_month": "2026-11-30",
+   "buy_stop": 1365.6,
+   "stop": 1263.7,
+   "qty": 98,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "AXISBANK",
+   "setup_month": "2026-11-30",
+   "buy_stop": 1458.9,
+   "stop": 1380.0,
+   "qty": 126,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "BANKBARODA",
+   "setup_month": "2026-11-30",
+   "buy_stop": 289.67,
+   "stop": 272.23,
+   "qty": 573,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "BANKINDIA",
+   "setup_month": "2026-11-30",
+   "buy_stop": 168.98,
+   "stop": 158.25,
+   "qty": 931,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "BEL",
+   "setup_month": "2026-11-30",
+   "buy_stop": 423.65,
+   "stop": 395.8,
+   "qty": 359,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "BSE",
+   "setup_month": "2026-11-30",
+   "buy_stop": 4079.9,
+   "stop": 3723.3,
+   "qty": 28,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "CANBK",
+   "setup_month": "2026-11-30",
+   "buy_stop": 140.3,
+   "stop": 130.83,
+   "qty": 1055,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "CEATLTD",
+   "setup_month": "2026-11-30",
+   "buy_stop": 3707.0,
+   "stop": 3471.0,
+   "qty": 42,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "GLENMARK",
+   "setup_month": "2026-11-30",
+   "buy_stop": 2847.0,
+   "stop": 2626.5,
+   "qty": 45,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "GMRAIRPORT",
+   "setup_month": "2026-11-30",
+   "buy_stop": 107.25,
+   "stop": 98.61,
+   "qty": 1157,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "GVT&D",
+   "setup_month": "2026-11-30",
+   "buy_stop": 4464.8,
+   "stop": 4025.0,
+   "qty": 22,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "HDFCBANK",
+   "setup_month": "2026-11-30",
+   "buy_stop": 874.3,
+   "stop": 814.05,
+   "qty": 165,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "setup_month": "2026-11-30",
+   "buy_stop": 5848.0,
+   "stop": 5475.5,
+   "qty": 26,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "HINDPETRO",
+   "setup_month": "2026-11-30",
+   "buy_stop": 404.6,
+   "stop": 380.05,
+   "qty": 407,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "IOC",
+   "setup_month": "2026-11-30",
+   "buy_stop": 151.84,
+   "stop": 143.2,
+   "qty": 1157,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "JKCEMENT",
+   "setup_month": "2026-11-30",
+   "buy_stop": 5595.0,
+   "stop": 5341.4,
+   "qty": 35,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "LEMONTREE",
+   "setup_month": "2026-11-30",
+   "buy_stop": 129.99,
+   "stop": 122.94,
+   "qty": 1418,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "LINDEINDIA",
+   "setup_month": "2026-11-30",
+   "buy_stop": 7099.0,
+   "stop": 6567.0,
+   "qty": 18,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "LT",
+   "setup_month": "2026-11-30",
+   "buy_stop": 4259.0,
+   "stop": 4099.9,
+   "qty": 46,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "M&M",
+   "setup_month": "2026-11-30",
+   "buy_stop": 3570.0,
+   "stop": 3438.1,
+   "qty": 55,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "MARICO",
+   "setup_month": "2026-11-30",
+   "buy_stop": 939.1,
+   "stop": 905.15,
+   "qty": 211,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "MARUTI",
+   "setup_month": "2026-11-30",
+   "buy_stop": 14333.0,
+   "stop": 13700.0,
+   "qty": 13,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "MAXHEALTH",
+   "setup_month": "2026-11-30",
+   "buy_stop": 1107.7,
+   "stop": 1060.2,
+   "qty": 179,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "RELIANCE",
+   "setup_month": "2026-11-30",
+   "buy_stop": 1401.7,
+   "stop": 1346.9,
+   "qty": 141,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "SBILIFE",
+   "setup_month": "2026-11-30",
+   "buy_stop": 1887.0,
+   "stop": 1795.0,
+   "qty": 105,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "SBIN",
+   "setup_month": "2026-11-30",
+   "buy_stop": 1181.6,
+   "stop": 1123.05,
+   "qty": 168,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "TATACONSUM",
+   "setup_month": "2026-11-30",
+   "buy_stop": 1185.8,
+   "stop": 1132.2,
+   "qty": 167,
+   "valid_until": "2026-12-31"
+  },
+  {
+   "symbol": "ULTRACEMCO",
+   "setup_month": "2026-11-30",
+   "buy_stop": 12988.0,
+   "stop": 12472.0,
+   "qty": 15,
+   "valid_until": "2026-12-31"
+  }
+ ]
+}

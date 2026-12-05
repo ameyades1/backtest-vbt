@@ -19,3 +19,5 @@ live/
 research/reports/notes/_concepts/
 .playwright-mcp/
 release/*/out/
+release/s44984096/tests/replay_out/
+.coverage

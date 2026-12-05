@@ -4,7 +4,7 @@
    24 Nov 2026 when the release matched the research engine fill for fill). A rule change that alters any trade
    fails here: update the golden file only together with a deliberate, documented rule change.
 2. Indicators against a known chart value; drawdown rule, sizing, holidays, market filter timing.
-3. test_isolation.py (research writes nothing in release/live, command PDF current) and test_journal_sync.py.
+3. The pytest suite in tests/ (fast tests; slow real-data ones with  pytest -m slow).
 """
 import os, sys
 from pathlib import Path
@@ -75,12 +75,13 @@ def test_golden():
 
 
 def test_suites():
-    """Isolation from research, command reference up to date, and the journal sync (unittest files)."""
-    import unittest
-    for mod in ("test_isolation", "test_journal_sync"):
-        r = unittest.TextTestRunner(stream=open(os.devnull, "w")).run(unittest.defaultTestLoader.loadTestsFromName(mod))
-        bad = [str(t).split(" ")[0] for t, _ in r.failures + r.errors]
-        check(f"{mod} ({r.testsRun} tests)", r.wasSuccessful(), ", ".join(bad))
+    """The pytest suite (fast tests: isolation, journal sync, rules, live.py scenarios, data checks...)."""
+    import subprocess
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-m", "not slow and not network",
+                        str(HERE)], capture_output=True, text=True, cwd=HERE.parent.parent.parent)
+    last = (r.stdout.strip().splitlines() or ["no output"])[-1]
+    check(f"pytest suite ({last.strip('= ')})", r.returncode == 0,
+          "; ".join(l for l in r.stdout.splitlines() if l.startswith("FAILED"))[:500])
 
 
 if __name__ == "__main__":

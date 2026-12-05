@@ -1,0 +1,207 @@
+{
+ "day": "2025-03-28",
+ "market_on": false,
+ "data_ok": true,
+ "orders": [
+  {
+   "symbol": "APLAPOLLO",
+   "setup_month": "2025-03-31",
+   "buy_stop": 1567.5,
+   "stop": 1483.65,
+   "qty": 119,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "ASTRAZEN",
+   "setup_month": "2025-03-31",
+   "buy_stop": 9059.05,
+   "stop": 8239.55,
+   "qty": 12,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "BEL",
+   "setup_month": "2025-03-31",
+   "buy_stop": 306.58,
+   "stop": 296.35,
+   "qty": 648,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "CHOLAHLDNG",
+   "setup_month": "2025-03-31",
+   "buy_stop": 1856.8,
+   "stop": 1675.05,
+   "qty": 55,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "GLAXO",
+   "setup_month": "2025-03-31",
+   "buy_stop": 2988.0,
+   "stop": 2772.9,
+   "qty": 46,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "GODFRYPHLP",
+   "setup_month": "2025-03-31",
+   "buy_stop": 2262.75,
+   "stop": 2027.0,
+   "qty": 42,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "GRASIM",
+   "setup_month": "2025-03-31",
+   "buy_stop": 2637.65,
+   "stop": 2475.0,
+   "qty": 61,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "GRSE",
+   "setup_month": "2025-03-31",
+   "buy_stop": 1790.0,
+   "stop": 1674.1,
+   "qty": 86,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "HAL",
+   "setup_month": "2025-03-31",
+   "buy_stop": 4294.0,
+   "stop": 3940.2,
+   "qty": 28,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "HINDALCO",
+   "setup_month": "2025-03-31",
+   "buy_stop": 715.0,
+   "stop": 679.3,
+   "qty": 278,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "ICICIGI",
+   "setup_month": "2025-03-31",
+   "buy_stop": 1849.0,
+   "stop": 1718.05,
+   "qty": 76,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "INDIANB",
+   "setup_month": "2025-03-31",
+   "buy_stop": 558.0,
+   "stop": 536.65,
+   "qty": 356,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "INDIGO",
+   "setup_month": "2025-03-31",
+   "buy_stop": 5190.35,
+   "stop": 4956.3,
+   "qty": 38,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "JINDALSAW",
+   "setup_month": "2025-03-31",
+   "buy_stop": 286.4,
+   "stop": 262.39,
+   "qty": 416,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "JSWSTEEL",
+   "setup_month": "2025-03-31",
+   "buy_stop": 1074.9,
+   "stop": 1050.0,
+   "qty": 185,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "LT",
+   "setup_month": "2025-03-31",
+   "buy_stop": 3528.0,
+   "stop": 3418.5,
+   "qty": 56,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "MAHSEAMLES",
+   "setup_month": "2025-03-31",
+   "buy_stop": 730.05,
+   "stop": 674.5,
+   "qty": 180,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "NHPC",
+   "setup_month": "2025-03-31",
+   "buy_stop": 86.94,
+   "stop": 80.0,
+   "qty": 1440,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "NLCINDIA",
+   "setup_month": "2025-03-31",
+   "buy_stop": 269.06,
+   "stop": 240.41,
+   "qty": 349,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "NTPC",
+   "setup_month": "2025-03-31",
+   "buy_stop": 371.45,
+   "stop": 351.0,
+   "qty": 488,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "SOLARINDS",
+   "setup_month": "2025-03-31",
+   "buy_stop": 11285.0,
+   "stop": 10650.7,
+   "qty": 15,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "SUZLON",
+   "setup_month": "2025-03-31",
+   "buy_stop": 59.48,
+   "stop": 56.3,
+   "qty": 3144,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "TATAINVEST",
+   "setup_month": "2025-03-31",
+   "buy_stop": 664.29,
+   "stop": 620.63,
+   "qty": 229,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "setup_month": "2025-03-31",
+   "buy_stop": 1547.0,
+   "stop": 1471.45,
+   "qty": 128,
+   "valid_until": "2025-04-30"
+  },
+  {
+   "symbol": "UNIONBANK",
+   "setup_month": "2025-03-31",
+   "buy_stop": 128.59,
+   "stop": 119.66,
+   "qty": 1119,
+   "valid_until": "2025-04-30"
+  }
+ ]
+}

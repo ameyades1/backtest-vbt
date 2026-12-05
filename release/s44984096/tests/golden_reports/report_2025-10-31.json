@@ -1,0 +1,191 @@
+{
+ "day": "2025-10-31",
+ "market_on": true,
+ "data_ok": true,
+ "orders": [
+  {
+   "symbol": "AXISBANK",
+   "setup_month": "2025-10-31",
+   "buy_stop": 1276.1,
+   "stop": 1231.0,
+   "qty": 155,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "BHARATFORG",
+   "setup_month": "2025-10-31",
+   "buy_stop": 1328.8,
+   "stop": 1284.0,
+   "qty": 149,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "BHEL",
+   "setup_month": "2025-10-31",
+   "buy_stop": 266.49,
+   "stop": 231.57,
+   "qty": 286,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "BRIGADE",
+   "setup_month": "2025-10-31",
+   "buy_stop": 802.01,
+   "stop": 749.96,
+   "qty": 192,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "setup_month": "2025-10-31",
+   "buy_stop": 1782.0,
+   "stop": 1686.1,
+   "qty": 104,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "FEDERALBNK",
+   "setup_month": "2025-10-31",
+   "buy_stop": 237.5,
+   "stop": 228.02,
+   "qty": 837,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "GODREJPROP",
+   "setup_month": "2025-10-31",
+   "buy_stop": 2352.0,
+   "stop": 2275.0,
+   "qty": 84,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "HUDCO",
+   "setup_month": "2025-10-31",
+   "buy_stop": 241.95,
+   "stop": 224.51,
+   "qty": 573,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "IFCI",
+   "setup_month": "2025-10-31",
+   "buy_stop": 60.69,
+   "stop": 55.35,
+   "qty": 1872,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "INDUSTOWER",
+   "setup_month": "2025-10-31",
+   "buy_stop": 389.2,
+   "stop": 359.65,
+   "qty": 338,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "ITI",
+   "setup_month": "2025-10-31",
+   "buy_stop": 372.85,
+   "stop": 323.0,
+   "qty": 200,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "MMTC",
+   "setup_month": "2025-10-31",
+   "buy_stop": 73.7,
+   "stop": 66.64,
+   "qty": 1416,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "MOTHERSON",
+   "setup_month": "2025-10-31",
+   "buy_stop": 109.65,
+   "stop": 105.15,
+   "qty": 1813,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "MRPL",
+   "setup_month": "2025-10-31",
+   "buy_stop": 171.39,
+   "stop": 144.2,
+   "qty": 367,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "NESTLEIND",
+   "setup_month": "2025-10-31",
+   "buy_stop": 1311.6,
+   "stop": 1263.7,
+   "qty": 151,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "OIL",
+   "setup_month": "2025-10-31",
+   "buy_stop": 437.3,
+   "stop": 410.75,
+   "qty": 376,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "ONGC",
+   "setup_month": "2025-10-31",
+   "buy_stop": 257.9,
+   "stop": 249.86,
+   "qty": 771,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "PERSISTENT",
+   "setup_month": "2025-10-31",
+   "buy_stop": 5977.0,
+   "stop": 5782.0,
+   "qty": 33,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "SHRIRAMFIN",
+   "setup_month": "2025-10-31",
+   "buy_stop": 769.8,
+   "stop": 710.25,
+   "qty": 167,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "setup_month": "2025-10-31",
+   "buy_stop": 1722.0,
+   "stop": 1679.2,
+   "qty": 115,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "UNIONBANK",
+   "setup_month": "2025-10-31",
+   "buy_stop": 152.0,
+   "stop": 140.8,
+   "qty": 892,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "UNITDSPR",
+   "setup_month": "2025-10-31",
+   "buy_stop": 1488.0,
+   "stop": 1337.2,
+   "qty": 66,
+   "valid_until": "2025-11-30"
+  },
+  {
+   "symbol": "VEDL",
+   "setup_month": "2025-10-31",
+   "buy_stop": 524.4,
+   "stop": 491.2,
+   "qty": 301,
+   "valid_until": "2025-11-30"
+  }
+ ]
+}

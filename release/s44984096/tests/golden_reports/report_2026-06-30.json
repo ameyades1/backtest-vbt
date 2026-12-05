@@ -1,0 +1,55 @@
+{
+ "day": "2026-06-30",
+ "market_on": false,
+ "data_ok": true,
+ "orders": [
+  {
+   "symbol": "BAJFINANCE",
+   "setup_month": "2026-06-30",
+   "buy_stop": 1010.95,
+   "stop": 952.4,
+   "qty": 170,
+   "valid_until": "2026-07-31"
+  },
+  {
+   "symbol": "CEATLTD",
+   "setup_month": "2026-06-30",
+   "buy_stop": 3550.0,
+   "stop": 3440.2,
+   "qty": 56,
+   "valid_until": "2026-07-31"
+  },
+  {
+   "symbol": "HDFCAMC",
+   "setup_month": "2026-06-30",
+   "buy_stop": 2735.0,
+   "stop": 2621.0,
+   "qty": 72,
+   "valid_until": "2026-07-31"
+  },
+  {
+   "symbol": "HINDPETRO",
+   "setup_month": "2026-06-30",
+   "buy_stop": 420.0,
+   "stop": 392.0,
+   "qty": 357,
+   "valid_until": "2026-07-31"
+  },
+  {
+   "symbol": "MAXHEALTH",
+   "setup_month": "2026-06-30",
+   "buy_stop": 1159.0,
+   "stop": 1072.9,
+   "qty": 116,
+   "valid_until": "2026-07-31"
+  },
+  {
+   "symbol": "REDINGTON",
+   "setup_month": "2026-06-30",
+   "buy_stop": 291.17,
+   "stop": 274.89,
+   "qty": 614,
+   "valid_until": "2026-07-31"
+  }
+ ]
+}

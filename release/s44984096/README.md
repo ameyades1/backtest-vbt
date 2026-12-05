@@ -12,7 +12,13 @@ The strategy you trade, and nothing else. It is a standalone copy, written only 
 | `journal_sync.py` | Fills your trading journal workbook from `live/plan.json` and `journal.csv`: orders, stops, fills, exits, skipped signals, daily log (tests: `tests/test_journal_sync.py`) |
 | `commands.py` | Builds `S44984096_commands.pdf`: every script, every switch, the daily routine, and each script's `--help` |
 | `guide.py` | Builds `S44984096_guide.pdf`: the rules from `rules.py`, every number from this backtest |
+| `data_checks.py` | Price-data checks run by `live.py report` before it prints orders; errors put a "DATA PROBLEM: do not act" banner on the report, set `data_ok: false` in `plan.json`, and stop `journal_sync.py` |
 | `tests/run_tests.py` | Golden trades plus rule tests |
+| `tests/test_*.py` | pytest suite: indicators against reference formulas, every rule boundary, backtest accounting to the rupee, property tests (hypothesis), `live.py` scenarios (fills, gaps, stops, exits, trims, drawdown, holidays, corporate actions), data checks, journal sync |
+| `tests/test_slow.py` | Real data (`pytest -m slow`, ~8 min): golden reports on fixed dates, `scheduled_report.sh` end to end, and the replay |
+| `tests/replay.py` | Acts on every `live.py` report day by day like a trader (GTT stops, buy-stops, trims, slippage, cash) and compares the trades with `backtest.py` |
+| `tests/mutate.py` | Mutation testing: changes one operator of a module at a time; the fast tests must fail for each |
+| `hooks/pre-commit` | Runs the fast tests before any commit touching `release/s44984096` |
 | `tests/test_isolation.py` | Research writes nothing into `release/`, `live/` or the release price cache; the command PDF is current |
 | `tests/chartink_parity.py` | Chartink screener vs `rules.py` on every month end in Chartink's history (needs internet) |
 
@@ -23,8 +29,20 @@ python release/s44984096/live.py report --refresh
 python release/s44984096/guide.py --rerun      # rebuild the guide PDF
 python release/s44984096/commands.py           # rebuild the command reference PDF
 python release/s44984096/journal_sync.py [--dry-run]   # after live.py report; --xlsx PATH on the first run
-.venv/bin/python -m unittest release/s44984096/tests/test_journal_sync.py
+.venv/bin/python -m pytest                       # fast tests, ~30 s (also run by the pre-commit hook)
+.venv/bin/python -m pytest -m slow               # real-data tests, ~8 min; GOLDEN_UPDATE=1 refreezes golden reports
+.venv/bin/python -m pytest --cov=release/s44984096 --cov-report=term-missing
+python release/s44984096/tests/replay.py 2025-05-30 2026-11-30 --mode exact
+python release/s44984096/tests/mutate.py rules.py
+ln -sf ../../release/s44984096/hooks/pre-commit .git/hooks/pre-commit   # once
 ```
+
+## Live versus backtest (replay)
+`tests/replay.py` follows the reports exactly. Over 30 May 2025 to 30 Nov 2026 (exact sizing) 30 of 37 trades are identical and the final equity differs by ₹416. The differences have known causes:
+- the backtest ignores a new setup while an older signal trade of the same stock is still running, even one it never held (360ONE, Dec 2025); `live.py` takes it;
+- Yahoo's filler candles on market holidays (15 Jan 2026, 1 Jan) are trading days to the backtest: one extra day of interest and occasionally a different path;
+- when cash is short both buy what cash allows, so a small equity difference changes the quantity;
+- `live.py` sizes on the buy-stop; with a gap-up open the backtest sizes on the actual entry (use `--mode user` to see what you will do).
 
 ## Checked against research
 On 24 Nov 2026 the release backtest reproduced the research engine (`research/run_strategy.py` with `research/strategies/stexit/A_flip_capentry.json`) fill for fill:

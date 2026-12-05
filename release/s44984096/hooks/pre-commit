@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Runs the fast release tests before a commit that touches release/s44984096 (about 30 s).
+# Install once:  ln -sf ../../release/s44984096/hooks/pre-commit .git/hooks/pre-commit
+# Skip in an emergency:  git commit --no-verify
+git diff --cached --name-only | grep -q '^release/s44984096/' || exit 0
+cd "$(git rev-parse --show-toplevel)" || exit 1
+echo "pre-commit: release tests..."
+.venv/bin/python -m pytest -q 2>&1 | tail -3
+exit ${PIPESTATUS[0]}

@@ -26,10 +26,11 @@ R = "release/s44984096"
 
 # scripts in the reference, with the --help calls captured for the appendix
 SCRIPTS = ["live.py", "journal_sync.py", "backtest.py", "guide.py", "commands.py", "tests/run_tests.py",
-           "tests/chartink_parity.py", "scheduled_report.sh"]
+           "tests/chartink_parity.py", "scheduled_report.sh", "tests/replay.py", "tests/mutate.py", "data_checks.py"]
 HELP_CALLS = [["live.py", "-h"], ["live.py", "init", "-h"], ["live.py", "report", "-h"], ["live.py", "buy", "-h"],
               ["live.py", "sell", "-h"], ["live.py", "cash", "-h"], ["journal_sync.py", "-h"], ["backtest.py", "-h"],
-              ["guide.py", "-h"], ["tests/chartink_parity.py", "-h"]]
+              ["guide.py", "-h"], ["tests/chartink_parity.py", "-h"],
+              ["tests/replay.py", "-h"], ["tests/mutate.py", "-h"]]
 
 _F = os.path.join(matplotlib.get_data_path(), "fonts", "ttf")
 for _n, _f in [("DV", "DejaVuSans.ttf"), ("DV-B", "DejaVuSans-Bold.ttf"), ("DVM", "DejaVuSansMono.ttf")]:
@@ -130,7 +131,9 @@ def build(out=OUT):
           Paragraph(f"Run by the Windows scheduled task \"S44984096 report\" (weekdays 18:30 IST, through WSL). It runs "
                     f"{c('live.py report --refresh')}, then {c('journal_sync.py')}, and appends everything to "
                     f"{c('live/scheduled.log')}. Check the end of the log if the PDF looks stale: "
-                    f"{c('tail -40 live/scheduled.log')}. It takes no switches. On NSE holidays the report repeats the "
+                    f"{c('tail -40 live/scheduled.log')}. It takes no switches (tests use the environment overrides "
+                    f"LIVE_DIR, PY, REFRESH=0 and REPORT_ARGS). If the report starts with DATA PROBLEM, do not act on "
+                    f"it: refresh again, and journal_sync.py leaves the journal alone that day. On NSE holidays the report repeats the "
                     f"last trading day, which is harmless. If Excel had the journal open, the log says so: run "
                     f"journal_sync.py by hand later.", P)]
 
@@ -138,7 +141,14 @@ def build(out=OUT):
         ["Script", "Switches", "When"],
         [c("backtest.py"), c("--capital N") + " (default 1,00,000)", "To see the backtest on the latest data: "
          "out/trades.csv, out/equity.csv and a summary."],
-        [c("tests/run_tests.py"), "", "Golden trades plus rule tests. After a data refresh or any code change."],
+        [c("tests/run_tests.py"), "", "Golden trades plus the whole fast pytest suite. After a data refresh or any code change."],
+        [c("-m pytest"), c("-m slow") + " real-data tests (~8 min); " + c("--cov=release/s44984096") + " coverage; "
+         + c("GOLDEN_UPDATE=1") + " refreeze golden reports", "Fast tests run before every commit (pre-commit hook). "
+         "Slow ones monthly and after a split/bonus."],
+        [c("tests/replay.py START END"), c("--mode user|exact") + ", " + c("--capital N"), "Acts on every live.py "
+         "report day by day and compares the trades with the backtest. After changing live.py."],
+        [c("tests/mutate.py MODULE"), c("--max N") + " random sample", "Mutation testing: every surviving mutant is a "
+         "rule change no test notices. After changing rules.py."],
         [c("tests/test_journal_sync.py"), "Run with " + c("-m unittest") + "; set " + c("JOURNAL_XLSX=PATH") +
          " to also dry-run on a copy of your workbook", "After changing journal_sync.py or the workbook layout."],
         [c("tests/chartink_parity.py"), c("--fridays") + " also every Friday (noisy)", "Monthly: Chartink scan "
