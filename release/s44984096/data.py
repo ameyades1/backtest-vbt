@@ -272,10 +272,10 @@ def drop_non_sessions(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def save(df: pd.DataFrame) -> None:
-    """Merge into the cache: symbols in df replace their old rows, others are kept. Non-session candles are NOT
-    dropped here (that would change the frozen backtest: 15.24% -> 14.75% CAGR); see non_sessions()."""
+    """Merge into the cache: symbols in df replace their old rows, others are kept; candles on non-sessions
+    (Yahoo's holiday fillers, stray weekend rows) are dropped, see non_sessions()."""
     old = pd.read_parquet(CACHE)
-    pd.concat([old[~old["Symbol"].isin(df["Symbol"].unique())], df]).to_parquet(CACHE)
+    drop_non_sessions(pd.concat([old[~old["Symbol"].isin(df["Symbol"].unique())], df])).to_parquet(CACHE)
 
 
 def refresh(symbols) -> None:

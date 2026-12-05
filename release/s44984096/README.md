@@ -38,9 +38,8 @@ ln -sf ../../release/s44984096/hooks/pre-commit .git/hooks/pre-commit   # once
 ```
 
 ## Live versus backtest (replay)
-`tests/replay.py` follows the reports exactly. Over 30 May 2025 to 30 Nov 2026 (exact sizing) 30 of 37 trades are identical and the final equity differs by ₹416. The differences have known causes:
-- the backtest ignores a new setup while an older signal trade of the same stock is still running, even one it never held (360ONE, Dec 2025); `live.py` takes it;
-- Yahoo's filler candles on market holidays (15 Jan 2026, 1 Jan) are trading days to the backtest: one extra day of interest and occasionally a different path;
+`tests/replay.py` follows the reports exactly. Over 30 May 2025 to 30 Nov 2026 (exact sizing), after the 5 Dec 2026 filler-candle fix, all 35 trades are identical and the final equity differs by ₹4 (before the fix: 30 of 37, ₹416; every difference came from the filler days). Differences that can still appear:
+- the backtest ignores a new setup while an older signal trade of the same stock is still running, even one it never held; `live.py` takes it;
 - when cash is short both buy what cash allows, so a small equity difference changes the quantity;
 - `live.py` sizes on the buy-stop; with a gap-up open the backtest sizes on the actual entry (use `--mode user` to see what you will do).
 
@@ -48,11 +47,19 @@ ln -sf ../../release/s44984096/hooks/pre-commit .git/hooks/pre-commit   # once
 On 24 Nov 2026 the release backtest reproduced the research engine (`research/run_strategy.py` with `research/strategies/stexit/A_flip_capentry.json`) fill for fill:
 - 467 of 467 fills identical;
 - equity difference ₹0.00;
-- CAGR 15.3%, max drawdown −23.5%, 403 trades, 21.2% of closed trades won.
+- CAGR 15.3%, max drawdown −23.5%, 403 trades, 21.2% of closed trades won (before the 5 Dec data fix below; now 14.75% / −23.5%).
 
 The trades closed by 31 Oct 2026 are frozen in `tests/golden_trades.csv`.
 
 Refrozen 5 Dec 2026 with no rule change: Yahoo halved TECHM's whole history for its 1:1 bonus (record date 30 Nov 2026). Whole-share rounding of the doubled quantity moved cash by a few rupees, which changed the size of 14 other trades by about one share and added one small cash-limited trade (461 to 462 trades). CAGR and max drawdown are unchanged at 15.3% and −23.5%.
+
+Refrozen 5 Dec 2026, data fix, no rule change: the price cache had Yahoo's filler candles on 137 market holidays
+(zero volume, copies of the previous close, e.g. 27 Nov 2008, election days 2009/2014, 15 Jan 2026) and stray
+weekend rows; the backtest treated them as trading days. `data.save()` now drops them (`data.non_sessions()`), and
+the release cache was cleaned (backup: `data/ohlcv_release.before_nonsession_drop.parquet`). No trade was placed
+on a filler day, but the extra days moved interest, time stops and cash, and the path diverged from 2008:
+**CAGR 15.24% → 14.75%, max drawdown −23.54% unchanged, 410 → 398 trades, 21.0% → 21.65% of closed trades won.**
+The research cache still has the fillers, so research no longer matches the release fill for fill.
 
 ## How a change gets in
 1. Test the idea in `research/`.
