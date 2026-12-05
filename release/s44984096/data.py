@@ -98,7 +98,8 @@ _HOL = pd.DatetimeIndex([d for v in HOLIDAYS.values() for d in v])
 
 
 def next_trading_day(day) -> pd.Timestamp:
-    d = pd.Timestamp(np.busday_offset(pd.Timestamp(day).date(), 1, roll="forward"))
+    """First NSE trading day after `day` (weekends and listed holidays skipped; `day` may itself be a weekend)."""
+    d = pd.Timestamp(np.busday_offset((pd.Timestamp(day) + pd.Timedelta(days=1)).date(), 0, roll="forward"))
     while d in _HOL:
         d = pd.Timestamp(np.busday_offset(d.date(), 1, roll="forward"))
     return d
@@ -246,8 +247,33 @@ def drop_prelisting(df: pd.DataFrame, min_run: int = 20) -> tuple[pd.DataFrame, 
 
 
 
+def non_sessions(df: pd.DataFrame, min_share: float = 0.3) -> pd.DatetimeIndex:
+    """Dates that were not NSE sessions although some stocks have a candle: fewer than `min_share` of the stocks
+    that traded the previous session have a candle with volume that day, and the NIFTY 500 has no candle. Catches Yahoo's filler candles on market
+    holidays (zero volume, copies of the previous close: 27 Nov 2008, election days 2009/2014, 15 Jan 2026) and
+    stray weekend rows (2-19 stocks on some Saturdays of 2010/2012). Real special sessions (Muhurat, Budget
+    Saturday) and real sessions missing from the index (1 Jan every year) have full volume and are kept."""
+    st = df[~df["Symbol"].str.startswith("^")]
+    index_days = df.index[df["Symbol"] == "^CRSLDX"]
+    traded = st[st["Volume"] > 0].groupby(level=0)["Symbol"].nunique()
+    rows = st.groupby(level=0)["Symbol"].nunique()
+    real = traded.reindex(rows.index, fill_value=0)
+    prev = real.where(real >= real.rolling(5, min_periods=1).median() * 0.5).ffill().shift(1)
+    bad = rows.index[(real < min_share * prev.reindex(rows.index)).fillna(False).to_numpy()]
+    return pd.DatetimeIndex(bad).difference(index_days)        # the index traded: a session (volume data can lag)
+
+
+def drop_non_sessions(df: pd.DataFrame) -> pd.DataFrame:
+    bad = non_sessions(df)
+    if len(bad):
+        print(f"  dropping stock candles on {len(bad)} non-session dates: {', '.join(str(d.date()) for d in bad[-5:])}")
+    keep = ~(df.index.isin(bad) & ~df["Symbol"].str.startswith("^"))
+    return df[keep]
+
+
 def save(df: pd.DataFrame) -> None:
-    """Merge into the cache: symbols in df replace their old rows, others are kept."""
+    """Merge into the cache: symbols in df replace their old rows, others are kept. Non-session candles are NOT
+    dropped here (that would change the frozen backtest: 15.24% -> 14.75% CAGR); see non_sessions()."""
     old = pd.read_parquet(CACHE)
     pd.concat([old[~old["Symbol"].isin(df["Symbol"].unique())], df]).to_parquet(CACHE)
 
