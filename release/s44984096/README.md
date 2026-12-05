@@ -34,6 +34,8 @@ On 24 Nov 2026 the release backtest reproduced the research engine (`research/ru
 
 The trades closed by 31 Oct 2026 are frozen in `tests/golden_trades.csv`.
 
+Refrozen 5 Dec 2026 with no rule change: Yahoo halved TECHM's whole history for its 1:1 bonus (record date 30 Nov 2026). Whole-share rounding of the doubled quantity moved cash by a few rupees, which changed the size of 14 other trades by about one share and added one small cash-limited trade (461 to 462 trades). CAGR and max drawdown are unchanged at 15.3% and −23.5%.
+
 ## How a change gets in
 1. Test the idea in `research/`.
 2. If adopted, change `rules.py` here.
