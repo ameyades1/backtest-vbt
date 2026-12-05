@@ -1,14 +1,14 @@
 """Data for S44984096: the price cache, the NIFTY 500 membership on any date, and NSE holidays.
 
-Prices: Yahoo Finance NSE daily candles (SYMBOL.NS), split/bonus adjusted, not dividend adjusted; one cache file
-data/ohlcv.parquet shared with the research code. Index: NIFTY 500 (^CRSLDX). No BSE data.
+Prices: Yahoo Finance NSE daily candles (SYMBOL.NS), split/bonus adjusted, not dividend adjusted; the release keeps
+its own price cache data/ohlcv_release.parquet (research uses data/ohlcv.parquet and never writes this one). Index: NIFTY 500 (^CRSLDX). No BSE data.
 """
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = ROOT / "data" / "ohlcv.parquet"
+CACHE = ROOT / "data" / "ohlcv_release.parquet"   # release-only copy: research writes data/ohlcv.parquet, never this
 CONS = ROOT / "data" / "constituents"
 FIELDS = ["Open", "High", "Low", "Close", "Volume"]
 

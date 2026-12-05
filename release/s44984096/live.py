@@ -7,7 +7,7 @@ It uses the same rule functions as backtest.py (rules.py), so the orders match t
     python live.py sell HDFCBANK 1702 [--qty 40] [--why "time stop"]
     python live.py cash 1003250                                    # match your broker's cash
 
---dir chooses the account folder (default: live/ at the repo root, same files as the research live.py).
+--dir chooses the account folder (default: live/ at the repo root).
 No broker connection: you place the orders and record fills with buy / sell.
 """
 import argparse, json, sys
@@ -276,6 +276,7 @@ def cmd_report(a):
         if len(hit):
             h = hit.index[0]
             orders.append({**o, "stop": stop_for(df, h)[0], "pct": np.nan, "qty": 0,
+                           "trig_date": h, "trig_price": float(max(o.buy_stop, since.Open[h])),
                            "note": f"TRIGGERED {h:%d %b} at {max(o.buy_stop, since.Open[h]):,.2f}: record with 'buy' "
                                    f"if taken, else gone this month"})
             continue
@@ -287,6 +288,7 @@ def cmd_report(a):
         orders.append({**o, "stop": stop, "pct": (o.buy_stop - stop) / o.buy_stop * 100, "qty": q, "note": note})
     orders.sort(key=lambda x: x["pct"] if x["pct"] == x["pct"] else 1e9)
     save(a.dir, st, pos, od)
+    save_plan(a.dir, day, tomorrow, mk_tomorrow, equity, st["cash"], mult, len(pos), orders)
 
     # print
     print(f"\n=== S44984096 after the close of {day:%a %d %b %Y} -> for {tomorrow:%a %d %b}"
@@ -317,6 +319,21 @@ def cmd_report(a):
     print("Dashboard:", f)
 
 
+def save_plan(d, day, tomorrow, market_on, equity, cash, mult, positions, orders):
+    """<dir>/plan.json: the day's report as data, read by journal_sync.py to fill the trading journal."""
+    ds = lambda x: str(pd.Timestamp(x).date())
+    plan = {"day": ds(day), "tomorrow": ds(tomorrow), "market_on": bool(market_on), "equity": float(equity),
+            "cash": float(cash), "mult": float(mult), "positions": int(positions), "max_positions": rules.MAX_POSITIONS,
+            "orders": [{"symbol": o["symbol"].removesuffix(".NS"), "setup_month": ds(o["setup_month"]),
+                        "buy_stop": float(o["buy_stop"]), "stop": float(o["stop"]), "qty": int(o["qty"]),
+                        "valid_until": ds(o["valid_until"]),
+                        "trig_date": ds(o["trig_date"]) if o.get("trig_date") is not None else None,
+                        "trig_price": o.get("trig_price"),
+                        "stop_above": bool(o["stop"] >= o["buy_stop"] and o.get("trig_date") is None)}
+                       for o in orders]}
+    json.dump(plan, open(Path(d) / "plan.json", "w"), indent=1)
+
+
 def sheet(d, day, tomorrow, warn, acts, pv, orders):
     """The same to-do list as a one-page PDF in <dir>/reports/."""
     from reportlab.lib.pagesizes import A4
@@ -344,16 +361,29 @@ def sheet(d, day, tomorrow, warn, acts, pv, orders):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dir", default=str(ROOT / "live"))
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    x = sub.add_parser("init"); x.add_argument("--capital", type=float, required=True); x.add_argument("--date")
-    x.add_argument("--force", action="store_true")
-    x = sub.add_parser("report"); x.add_argument("--date"); x.add_argument("--refresh", action="store_true")
-    x = sub.add_parser("buy"); x.add_argument("symbol"); x.add_argument("price", type=float)
-    x.add_argument("qty", type=int); x.add_argument("--date")
-    x = sub.add_parser("sell"); x.add_argument("symbol"); x.add_argument("price", type=float)
-    x.add_argument("--qty", type=int); x.add_argument("--date"); x.add_argument("--why")
-    x = sub.add_parser("cash"); x.add_argument("amount", type=float)
+    ap.add_argument("--dir", default=str(ROOT / "live"),
+                    help="account folder (default: live/ at the repo root); give it before the command")
+    sub = ap.add_subparsers(dest="cmd", required=True, metavar="COMMAND")
+    x = sub.add_parser("init", help="create the account")
+    x.add_argument("--capital", type=float, required=True, help="starting cash in rupees")
+    x.add_argument("--date", help="start date YYYY-MM-DD (default today)")
+    x.add_argument("--force", action="store_true", help="start over: wipes the account in --dir")
+    x = sub.add_parser("report", help="tomorrow's to-do list, PDF, dashboard and plan.json")
+    x.add_argument("--date", help="report as of this day YYYY-MM-DD (default: latest data)")
+    x.add_argument("--refresh", action="store_true", help="download today's prices from Yahoo first")
+    x = sub.add_parser("buy", help="record a fill; the stop is the last completed week's low")
+    x.add_argument("symbol", help="NSE code, e.g. LT (.NS optional)")
+    x.add_argument("price", type=float, help="fill price from the contract note")
+    x.add_argument("qty", type=int, help="shares bought")
+    x.add_argument("--date", help="fill day YYYY-MM-DD (default today)")
+    x = sub.add_parser("sell", help="record a sale")
+    x.add_argument("symbol", help="NSE code")
+    x.add_argument("price", type=float, help="sale price from the contract note")
+    x.add_argument("--qty", type=int, help="shares sold (default: the whole position)")
+    x.add_argument("--date", help="sale day YYYY-MM-DD (default today)")
+    x.add_argument("--why", help='reason, e.g. "stop", "time stop", "supertrend", "trim"; fills the journal\'s exit reason')
+    x = sub.add_parser("cash", help="set the cash to your broker's figure")
+    x.add_argument("amount", type=float, help="cash in rupees, liquid fund included")
     a = ap.parse_args()
     {"init": cmd_init, "report": cmd_report, "buy": cmd_buy, "sell": cmd_sell, "cash": cmd_cash}[a.cmd](a)
 
