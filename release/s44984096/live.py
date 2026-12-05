@@ -233,9 +233,9 @@ def cmd_report(a):
         flips = [j for j in range(1, len(w)) if done[j] and bull[j - 1] and not bull[j] and w.index[j] >= p.entry_date]
         if flips:
             wk = w.index[flips[-1]]
-            last_done = day.to_period("W-FRI") if week_end else day.to_period("W-FRI") - 1
+            # due at the open after the flip week's last session: overdue once a report falls in a later week
             acts.append((p.symbol, "SELL at the open", f"weekly Supertrend turned bearish, week ending {wk:%d %b}"
-                         + (" (OVERDUE)" if wk.to_period("W-FRI") < last_done else "")))
+                         + (" (OVERDUE)" if wk.to_period("W-FRI") < day.to_period("W-FRI") else "")))
         pv.loc[i, "st"] = "bull" if bull[-1] else "bear"
         if month_end:
             n = rules.trim(int(p.qty), p.close, equity) if p.value > rules.POS_CAP * equity else 0
